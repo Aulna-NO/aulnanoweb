@@ -7,136 +7,265 @@
 <meta name="description" content="Aulna holder styr på kalenderen, handlelisten, middagene og rutinene for hele husstanden.">
 <meta property="og:title" content="Aulna: hjemmet samlet på ett sted">
 <meta property="og:description" content="Aulna holder styr på kalenderen, handlelisten, middagene og rutinene for hele husstanden.">
-<meta name="theme-color" content="#F2F3F5">
+<meta property="og:image" content="https://aulna.no/img/app-today.webp">
+<meta name="theme-color" content="#0B1B5E">
 <link rel="alternate" hreflang="nb" href="https://aulna.no/">
 <link rel="alternate" hreflang="en" href="https://aulna.com/">
 <link rel="alternate" hreflang="x-default" href="https://aulna.com/">
 <link rel="canonical" href="https://aulna.no/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F2F3F5}
-a{color:#0E1525}a:hover{color:#6B4A00}
-h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0}
-p{margin:0}
+:root{--night:#0B1B5E;--deep:#071244;--ink:#0A1130;--ink2:#424A68;--ink3:#5F6783;--ground:#F2F4FA;--strip:#E3E8F6;--chip:#E8ECF6;--line:#D2D8E7;--gold:#F5B544;--done:#1F9D6C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Outfit,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:500;font-size:17px;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#1B1300}
+.btn-ghost{color:#FFFFFF;border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-night{background:var(--night);color:#FFFFFF}
+
+/* Toppen: mørk som i appen, med to telefoner */
+.hero{position:relative;overflow:hidden;color:#FFFFFF;background:radial-gradient(900px 520px at 82% 8%,rgba(91,123,234,.38),transparent 62%),radial-gradient(700px 520px at 8% 96%,rgba(46,78,170,.45),transparent 60%),linear-gradient(180deg,#0B1B5E 0%,#08134A 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,transparent,rgba(7,18,68,.35))}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:25px;letter-spacing:-.4px}
+.links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.links a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;color:rgba(255,255,255,.86)}
+.links a:hover{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.links .cta{background:#FFFFFF;color:var(--night);margin-left:6px}
+.links .cta:hover{background:#FFFFFF;color:var(--night)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:40px 0 0}
+.hero h1{font-size:clamp(44px,6.2vw,76px);line-height:1;letter-spacing:-2px;font-weight:600}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{margin-top:22px;font-size:20px;line-height:1.55;color:rgba(255,255,255,.78);max-width:520px;font-weight:300}
+.hero .eyebrow{color:var(--gold);margin-bottom:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:rgba(255,255,255,.72);font-size:15px}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{flex-shrink:0}
+.stage{position:relative;height:640px}
+.phone{position:absolute;border-radius:46px;padding:9px;background:#0F1733;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),0 40px 80px rgba(3,8,30,.55)}
+.phone img{width:100%;height:auto;border-radius:38px}
+.phone.front{width:300px;right:6%;top:40px;z-index:2}
+.phone.back{width:270px;left:2%;top:120px;transform:rotate(-6deg);opacity:.96}
+.float{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:14px 18px 14px 14px;border-radius:20px;background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 18px 40px rgba(3,8,30,.35);font-size:15px;line-height:1.3}
+.float b{font-weight:600;display:block}
+.float small{color:var(--ink2);font-size:14px}
+.float .ic{width:40px;height:40px;border-radius:12px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.float.f1{left:-2%;top:470px}
+.float.f2{right:-1%;top:6px}
+
+/* Funksjonene: som guiden i appen, med telefonen som titter opp av en mørk rute */
+section{padding:110px 0}
+.head{max-width:720px;margin:0 auto 56px;text-align:center}
+.head h2{font-size:clamp(34px,4.4vw,52px);line-height:1.06;letter-spacing:-1.2px;font-weight:600}
+.head p{margin-top:16px;font-size:19px;color:var(--ink2);font-weight:300}
+.head .eyebrow{color:var(--night);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:#FFFFFF;border:1px solid var(--line);border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+.panel{position:relative;height:360px;overflow:hidden;background:radial-gradient(420px 260px at 50% 0%,rgba(91,123,234,.35),transparent 70%),var(--night)}
+.panel .phone{position:absolute;left:50%;top:44px;width:260px;transform:translateX(-50%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),0 30px 60px rgba(3,8,30,.5)}
+.panel.wide .phone{left:42%}
+.clip{position:absolute;z-index:2;border-radius:18px;overflow:hidden;background:#F2F4FA;box-shadow:0 24px 48px rgba(3,8,30,.45)}
+.clip img{position:absolute;max-width:none}
+.badge{position:absolute;z-index:3;left:22px;top:22px;padding:6px 12px;border-radius:999px;background:var(--gold);color:#1B1300;font-size:13px;font-weight:600;letter-spacing:.3px}
+.body{padding:30px 34px 36px}
+.body .eyebrow{color:var(--ink3);margin-bottom:10px}
+.body h3{font-size:28px;line-height:1.15;letter-spacing:-.6px;font-weight:600}
+.body p{margin-top:10px;color:var(--ink2);font-size:17px}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.steps li{display:flex;align-items:flex-start;gap:14px;font-size:16.5px;line-height:1.4}
+.steps b{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--night);color:#FFFFFF;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:-2px}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.mini{background:#FFFFFF;border:1px solid var(--line);border-radius:26px;padding:26px}
+.mini .ic{width:46px;height:46px;border-radius:14px;background:var(--chip);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.mini h3{font-size:19px;font-weight:600;letter-spacing:-.2px}
+.mini p{margin-top:6px;color:var(--ink2);font-size:15.5px}
+
+/* Kom i gang */
+.start{background:#FFFFFF}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.three div{padding:30px;border-radius:26px;background:var(--ground)}
+.three b{display:flex;width:40px;height:40px;border-radius:50%;background:var(--night);color:#FFFFFF;align-items:center;justify-content:center;font-weight:600;margin-bottom:18px}
+.three h3{font-size:21px;font-weight:600}
+.three p{margin-top:8px;color:var(--ink2);font-size:16px}
+.center{text-align:center;margin-top:34px}
+.center a{font-weight:500;color:var(--night)}
+
+/* Premium: mørk som Premium-siden i appen */
+.premium{color:#FFFFFF;background:radial-gradient(800px 500px at 15% 0%,rgba(91,123,234,.35),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(245,181,68,.14),transparent 60%),var(--deep)}
+.premium .head h2{color:#FFFFFF}
+.premium .head p{color:rgba(255,255,255,.75)}
+.premium .head .eyebrow{color:var(--gold)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,330px));justify-content:center;gap:18px}
+.plan{position:relative;padding:28px 28px 26px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.plan.best{background:#FFFFFF;color:var(--ink);border-color:#FFFFFF}
+.plan .tag{position:absolute;right:20px;top:-14px;padding:6px 12px;border-radius:999px;background:var(--gold);color:#1B1300;font-size:13px;font-weight:600}
+.plan h3{font-size:18px;font-weight:500}
+.plan .price{margin-top:10px;font-size:44px;line-height:1;font-weight:600;letter-spacing:-1px}
+.plan .price small{font-size:17px;font-weight:400;letter-spacing:0;opacity:.7;margin-left:4px}
+.plan p{margin-top:10px;font-size:15.5px;opacity:.78}
+.plan .price{opacity:1}
+.compare{max-width:760px;margin:44px auto 0;border-radius:28px;background:#FFFFFF;color:var(--ink);overflow:hidden}
+.compare table{width:100%;border-collapse:collapse}
+.compare th{font-size:14px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);padding:22px 18px 14px;text-align:center}
+.compare th:first-child{text-align:left;padding-left:30px}
+.compare td{padding:16px 18px;border-top:1px solid #E2E6F0;text-align:center;font-size:16.5px}
+.compare td:first-child{text-align:left;padding-left:30px}
+.compare td.v{width:118px;font-weight:600}
+.compare .pro{background:rgba(245,181,68,.08)}
+.ok{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:var(--night)}
+.ok.gold{background:var(--gold)}
+.no{color:#A9B1C6;font-size:22px;line-height:1}
+.fine{max-width:760px;margin:22px auto 0;text-align:center;font-size:14.5px;color:rgba(255,255,255,.65)}
+
+/* Trygt */
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.safe div{background:#FFFFFF;border:1px solid var(--line);border-radius:26px;padding:26px}
+.safe h3{font-size:19px;font-weight:600;margin-top:14px}
+.safe p{margin-top:6px;color:var(--ink2);font-size:15.5px}
+
+.help{padding:0 0 110px}
+.helpbox{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:40px 44px;border-radius:32px;background:var(--night);color:#FFFFFF}
+.helpbox h2{font-size:32px;font-weight:600;letter-spacing:-.6px}
+.helpbox p{margin-top:8px;color:rgba(255,255,255,.75);max-width:520px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--ink2);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:20px;padding-top:20px}
+  .stage{height:600px;max-width:460px;margin:0 auto;width:100%}
+  .cards{grid-template-columns:1fr}
+  .more,.safe{grid-template-columns:repeat(2,1fr)}
+  .three{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .links a:not(.cta):not(.lang){display:none}
+  .stage{height:540px}
+  .phone.front{width:250px;right:2%}
+  .phone.back{width:220px;left:0}
+  .float.f1{left:0;top:420px}
+  .float.f2{display:none}
+  section{padding:80px 0}
+  .plans{grid-template-columns:1fr}
+  .more,.safe{grid-template-columns:1fr}
+  .body{padding:26px 24px 30px}
+  .panel{height:320px}
+  .compare th:first-child,.compare td:first-child{padding-left:18px}
+  .compare td.v{width:84px}
+  .helpbox{padding:32px 26px}
+}
 </style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0E1525; background: #F2F3F5; min-height: 100vh">
-
-<header style="max-width: 1160px; margin: 0 auto; padding: 24px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
-<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#1C3360"/><circle cx="19" cy="9" r="4" fill="#F5B544"/></svg>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">aulna</span>
-</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-<a href="https://aulna.com/" lang="en" style="padding: 12px 14px; text-decoration: none; font-weight: 500">English</a>
-<a href="#funksjoner" style="padding: 12px 14px; text-decoration: none; font-weight: 500">Funksjoner</a>
-<a href="/slik-virker-det/" style="padding: 12px 14px; text-decoration: none; font-weight: 500">Slik virker det</a>
-<a href="#premium" style="padding: 12px 14px; text-decoration: none; font-weight: 500">Premium</a>
-<a href="#stotte" style="padding: 12px 14px; text-decoration: none; font-weight: 500">Støtte</a>
-<a href="#last-ned" style="padding: 12px 20px; border-radius: 999px; background: #1C3360; color: #FFFFFF; text-decoration: none; font-weight: 600">Last ned</a>
+<header class="hero" id="top">
+<div class="wrap">
+<nav class="nav" aria-label="Hovedmeny">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#FFFFFF"/><circle cx="19" cy="9" r="4" fill="#F5B544"/></svg><span>aulna</span></a>
+<div class="links">
+<a href="#features">Funksjoner</a>
+<a href="/slik-virker-det/">Slik virker det</a>
+<a href="#premium">Premium</a>
+<a href="#help">Hjelp</a>
+<a class="lang" href="https://aulna.com/" lang="en">English</a>
+<a class="cta" href="#download">Få Aulna</a>
+</div>
 </nav>
+<div class="hero-grid">
+<div>
+<p class="eyebrow">For hele husstanden</p>
+<h1>Hjemmet,<br>samlet på <em>ett</em> sted.</h1>
+<p class="lead">Kalenderen, handlelisten, middagene og alle de små rutinene. Alle i huset ser det samme på sin egen telefon.</p>
+<div class="ctas" id="download">
+<a class="btn btn-gold" href="#premium">Kommer snart til Android og iPhone</a>
+<a class="btn btn-ghost" href="#features">Se hva den kan</a>
+</div>
+<div class="facts"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis å starte</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ett hjem, alle på sin egen telefon</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lagret i EU</span></div>
+</div>
+<div class="stage">
+<div class="phone back"><img src="/img/app-meal.webp" alt="Ukemenyen i Aulna med taco og ovnsbakt laks" width="780" height="1688" loading="lazy"></div>
+<div class="phone front"><img src="/img/app-today.webp" alt="I dag i Aulna med taco til middag" width="780" height="1688" loading="lazy"></div>
+<div class="float f1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.1"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg></div><div><b>Lagt på handlelisten</b><small>Tortillalefser · Kjøttdeig · Lime</small></div></div>
+<div class="float f2"><div class="ic" style="background:#E3E8F6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.6c2.6-.3 4.5 1.5 5 4.9"/></svg></div><div><b>Sara tar den</b><small>Hente Ella kl. 16:00</small></div></div>
+</div>
+</div>
+</div>
 </header>
 
-<section id="top" style="max-width: 1160px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
-<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 24px">
-<p style="font-weight: 600; color: #6B4A00; letter-spacing: 0.5px">For hele husstanden</p>
-<h1 style="font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -1.5px; font-weight: 700">Hjemmet, samlet på ett sted.</h1>
-<p style="font-size: 20px; line-height: 1.5; color: #5B6475; max-width: 520px">Aulna holder styr på kalenderen, handlelisten, middagene og de små rutinene. Alle i huset ser det samme, på sin egen telefon.</p>
-<div id="last-ned" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<a href="#premium" style="padding: 16px 24px; border-radius: 999px; background: #1C3360; color: #FFFFFF; text-decoration: none; font-weight: 600">Kommer snart til Android og iPhone</a>
-<a href="#funksjoner" style="padding: 16px 20px; text-decoration: none; font-weight: 600">Se hva den gjør</a>
-</div>
-</div>
-<div style="flex: 1 1 360px; display: flex; justify-content: center">
-<div style="position: relative; width: min(100%, 480px); aspect-ratio: 480 / 700">
-<div style="position: absolute; left: 6%; top: 10%; width: 88%; aspect-ratio: 1; border-radius: 50%; background: #E3E9F6"></div>
-<div style="position: absolute; left: 0; top: 9%; width: 56%; aspect-ratio: 300 / 625; box-sizing: border-box; padding: 10px; border-radius: 40px; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 28px 56px rgba(28, 51, 96, 0.18)">
-<div style="position: relative; width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #F2F3F5">
-<img src="/img/aulna-ukeplan.webp" alt="Ukeplanen i Aulna med middagene for uken" style="display: block; width: 100%; height: 100%; object-fit: cover">
-<div style="position: absolute; top: 1.6%; left: 35%; width: 30%; height: 3.6%; border-radius: 999px; background: #05070C"></div>
-</div>
-</div>
-<div style="position: absolute; right: 0; top: 0; width: 65%; aspect-ratio: 300 / 625; box-sizing: border-box; padding: 11px; border-radius: 46px; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 40px 80px rgba(28, 51, 96, 0.28)">
-<span style="position: absolute; left: -3px; top: 17%; width: 3px; height: 5%; border-radius: 2px 0 0 2px; background: #2B3345"></span>
-<span style="position: absolute; left: -3px; top: 25%; width: 3px; height: 8%; border-radius: 2px 0 0 2px; background: #2B3345"></span>
-<span style="position: absolute; left: -3px; top: 35%; width: 3px; height: 8%; border-radius: 2px 0 0 2px; background: #2B3345"></span>
-<span style="position: absolute; right: -3px; top: 27%; width: 3px; height: 12%; border-radius: 0 2px 2px 0; background: #2B3345"></span>
-<div style="position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #F2F3F5">
-<img src="/img/aulna-idag.webp" alt="I dag-siden i Aulna med neste avtale og dagens gjøremål" style="display: block; width: 100%; height: 100%; object-fit: cover">
-<div style="position: absolute; top: 1.6%; left: 35%; width: 30%; height: 3.6%; border-radius: 999px; background: #05070C"></div>
-</div>
-</div>
-</div>
+<main>
+<section id="features">
+<div class="wrap">
+<div class="head"><p class="eyebrow">Funksjoner</p><h2>Alt du ellers må huske på</h2><p>Det som henger på kjøleskapet, står i gruppechatten og ligger i hodet til den ene som husker alt.</p></div>
+<div class="cards"><article class="card"><div class="panel"><div class="phone "><img src="/img/app-calendar.webp" alt="Kalenderen i Aulna med avtalene som kommer" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Kalender</p><h3>Kalenderen for hele huset</h3><p>Alle avtalene til hele huset på ett sted, med varsler som kommer.</p><ol class="steps"><li><b>1</b><span>Hver person har sin egen farge</span></li><li><b>2</b><span>Velg hvem som henter og leverer</span></li><li><b>3</b><span>Koble kalenderen på telefonen, også Outlook</span></li></ol></div></article><article class="card"><div class="panel"><span class="badge">Nyhet</span><div class="phone "><img src="/img/app-family.webp" alt="Familievisningen i Aulna med dagen til alle side om side" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Familievisning</p><h3>Dagen til alle side om side</h3><p>Se hvem som er hvor, hvem som henter og når dere spiser. Enda bedre på nettbrett.</p><ol class="steps"><li><b>1</b><span>Én kolonne for hver person</span></li><li><b>2</b><span>Middagen fra ukemenyen på tiden dere pleier å spise</span></li><li><b>3</b><span>Beskjed når den som skal hente, er opptatt</span></li></ol></div></article><article class="card"><div class="panel wide"><div class="phone "><img src="/img/app-meal.webp" alt="Ukemenyen i Aulna med taco og ovnsbakt laks" width="780" height="1688" loading="lazy"></div><div class="clip" style="width:250px;height:150px;left:calc(42% + 92px);top:150px;transform:rotate(4deg)"><img src="/img/app-list.webp" alt="" aria-hidden="true" style="width:263px;left:-7px;top:-245px"></div></div><div class="body"><p class="eyebrow">Ukemeny</p><h3>Ukemenyen lager handlelisten</h3><p>Bestem middagene for uka på et par minutter.</p><ol class="steps"><li><b>1</b><span>Trykk på en dag og velg middag</span></li><li><b>2</b><span>Varene havner på handlelisten av seg selv</span></li><li><b>3</b><span>Fyll resten av uka med ett trykk</span></li></ol></div></article><article class="card"><div class="panel"><div class="phone "><img src="/img/app-list.webp" alt="Handlelisten i Aulna sortert etter hyllene i butikken" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Handleliste</p><h3>Én handleliste for hele huset</h3><p>Én liste for hele huset, i samme rekkefølge som i butikken.</p><ol class="steps"><li><b>1</b><span>Skriv flere varer på en gang, én per linje</span></li><li><b>2</b><span>Listen sorteres etter hyllene i butikken</span></li><li><b>3</b><span>Det én legger til, ser alle med en gang</span></li></ol></div></article><article class="card"><div class="panel"><span class="badge">Nyhet: sluttdato</span><div class="phone "><img src="/img/app-timetable.webp" alt="Timeplanen til Ella i Aulna" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Timeplan</p><h3>Hele uka lagt inn på to minutter</h3><p>Skole, barnehage og faste aktiviteter, lagt inn én gang.</p><ol class="steps"><li><b>1</b><span>Lik hver uke eller A- og B-uke</span></li><li><b>2</b><span>Står i kalenderen og gir påminnelser</span></li><li><b>3</b><span>Stopper av seg selv når skoleåret er slutt</span></li></ol></div></article><article class="card"><div class="panel"><div class="phone "><img src="/img/app-lists.webp" alt="Lister i Aulna med handlelisten og To Do-listene" width="780" height="1688" loading="lazy"></div></div><div class="body"><p class="eyebrow">Lister</p><h3>To Do, ønskelister og pakkelister</h3><p>Alt i hver sin fane, så du finner det med en gang.</p><ol class="steps"><li><b>1</b><span>Felles eller bare for deg</span></li><li><b>2</b><span>Ønskelister med neste bursdag først</span></li><li><b>3</b><span>Pakkelister fra en mal</span></li></ol></div></article></div>
+<div class="more"><div class="mini"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg></div><h3>Oppskrifter fra en lenke</h3><p>Lim inn en lenke, så lagres oppskriften med ingredienser og steg.</p></div><div class="mini"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4"/></svg></div><h3>Rutiner og påminnelser</h3><p>Faste gjøremål kommer tilbake av seg selv, og du ser hvem som har gjort dem.</p></div><div class="mini"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 20v-6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V20"/><path d="M5 15.5c1.3 1 2.7 1 4 0s2.7-1 4 0 2.7 1 4 0"/><path d="M12 11.5V8M12 5.5v.01"/></svg></div><h3>Bursdager og datoer</h3><p>Bursdager, pass og forsikringer samlet på ett sted.</p></div><div class="mini"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5.5-1.5S9 8 12 8zm0 0c1.5-3 5-3.5 5.5-1.5S15 8 12 8z"/></svg></div><h3>Delte ønskelister</h3><p>Send en lenke. Alle kan se og ta et ønske, uten appen.</p></div></div>
 </div>
 </section>
 
-<section id="funksjoner" style="background: #FFFFFF; padding: 96px 24px"><div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 96px"><div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px"><h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -1px">Alt det dere ellers må huske på</h2><p style="font-size: 18px; line-height: 1.5; color: #5B6475">Det som står på kjøleskapet, i meldingene og i hodet til den ene som husker alt.</p></div><div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; flex-direction: row"><div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px"><p style="font-weight: 600; letter-spacing: 1px; font-size: 13px; color: #6B4A00">MIDDAG</p><h3 style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.8px">Uken planlegger seg selv</h3><p style="font-size: 18px; line-height: 1.55; color: #5B6475">Velg middagene for uken, så havner ingrediensene på handlelisten. Med Premium foreslår AI resten av uken ut fra det dere liker.</p><ul style="list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#FCEFD4"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#6B4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Middag for hver dag på ett blikk</span></li><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#FCEFD4"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#6B4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ingrediensene rett på handlelisten</span></li><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#FCEFD4"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#6B4A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bytt en dag med ett trykk med Premium</span></li></ul></div><div style="flex: 1 1 440px; position: relative; height: 560px; border-radius: 32px; background: #FCEFD4; overflow: hidden"><div style="position: absolute; left: 50%; top: 56px; width: 280px; margin-left: -140px; transform: rotate(-4deg); box-sizing: border-box; padding: 10px; border-radius: 46px; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 40px 80px rgba(28, 51, 96, 0.28)"><div style="position: relative; border-radius: 36px; overflow: hidden; background: #F2F3F5"><img src="/img/full-ukeplan.webp" alt="Ukeplanen i Aulna med middag hver dag" loading="lazy" style="display: block; width: 100%; height: auto"><div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 80px; height: 24px; border-radius: 999px; background: #05070C"></div></div></div><div style="position: absolute; left: 24px; bottom: 40px; max-width: 260px; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(28, 51, 96, 0.18); display: flex; gap: 12px; align-items: center"><span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #F5B544; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0B1324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/></svg></span><div><p style="font-weight: 600; font-size: 15px">Lagt på handlelisten</p><p style="font-size: 13px; color: #5B6475">Tortillalefser · Kjøttdeig · Bananer</p></div></div></div></div><div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; flex-direction: row-reverse"><div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px"><p style="font-weight: 600; letter-spacing: 1px; font-size: 13px; color: #1C3360">HANDLELISTE</p><h3 style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.8px">Én liste for alle i huset</h3><p style="font-size: 18px; line-height: 1.55; color: #5B6475">Legg til varer på sekunder, og listen sorterer seg etter avdeling i butikken. Huker du av, ser de andre det med en gang.</p><ul style="list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#E3E9F6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1C3360" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sortert etter avdeling</span></li><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#E3E9F6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1C3360" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forslag til det dere pleier å kjøpe</span></li><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#E3E9F6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1C3360" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Angre hvis du huket av feil</span></li></ul></div><div style="flex: 1 1 440px; position: relative; height: 560px; border-radius: 32px; background: #E3E9F6; overflow: hidden"><div style="position: absolute; left: 50%; top: 56px; width: 280px; margin-left: -140px; transform: rotate(4deg); box-sizing: border-box; padding: 10px; border-radius: 46px; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 40px 80px rgba(28, 51, 96, 0.28)"><div style="position: relative; border-radius: 36px; overflow: hidden; background: #F2F3F5"><img src="/img/full-handleliste.webp" alt="Handlelisten i Aulna sortert etter avdeling" loading="lazy" style="display: block; width: 100%; height: auto"><div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 80px; height: 24px; border-radius: 999px; background: #05070C"></div></div></div><div style="position: absolute; right: 24px; top: 40px; max-width: 260px; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(28, 51, 96, 0.18); display: flex; gap: 12px; align-items: center"><span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #E3E9F6; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1C3360" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><div><p style="font-size: 12px; font-weight: 600; letter-spacing: 0.5px; color: #5B6475">PLEIER DERE Å KJØPE NÅ</p><p style="font-weight: 600; font-size: 15px">Kaffe · hver uke</p></div></div></div></div><div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; flex-direction: row"><div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px"><p style="font-weight: 600; letter-spacing: 1px; font-size: 13px; color: #1D4A33">KALENDER</p><h3 style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.8px">Hvem gjør hva, og når</h3><p style="font-size: 18px; line-height: 1.55; color: #5B6475">Avtalene til hele husstanden på ett sted, sammen med kalenderen du har på telefonen fra før. Hver avtale kan ha en som tar den.</p><ul style="list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#DFF0E6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1D4A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Felles kalender for alle i huset</span></li><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#DFF0E6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1D4A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Henter inn kalenderen på telefonen</span></li><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#DFF0E6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1D4A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Se hvem som har ansvaret</span></li></ul></div><div style="flex: 1 1 440px; position: relative; height: 560px; border-radius: 32px; background: #DFF0E6; overflow: hidden"><div style="position: absolute; left: 50%; top: 56px; width: 280px; margin-left: -140px; transform: rotate(-4deg); box-sizing: border-box; padding: 10px; border-radius: 46px; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 40px 80px rgba(28, 51, 96, 0.28)"><div style="position: relative; border-radius: 36px; overflow: hidden; background: #F2F3F5"><img src="/img/full-kalender.webp" alt="Kalenderen i Aulna med avtalene for hele måneden" loading="lazy" style="display: block; width: 100%; height: auto"><div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 80px; height: 24px; border-radius: 999px; background: #05070C"></div></div></div><div style="position: absolute; left: 24px; top: 40px; max-width: 260px; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(28, 51, 96, 0.18); display: flex; gap: 12px; align-items: center"><span style="flex: none; width: 44px; height: 48px; border-radius: 12px; background: #1C3360; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1"><span style="font-size: 10px; font-weight: 600">FRE</span><span style="font-size: 18px; font-weight: 700">27</span></span><div><p style="font-weight: 600; font-size: 15px">Hente Ella i barnehagen</p><p style="font-size: 13px; color: #5B6475">kl. 16:00 · Sara tar den</p></div></div></div></div><div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; flex-direction: row-reverse"><div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px"><p style="font-weight: 600; letter-spacing: 1px; font-size: 13px; color: #6B2E0C">RUTINER</p><h3 style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.8px">Rutiner som sitter</h3><p style="font-size: 18px; line-height: 1.55; color: #5B6475">Del opp leggetid, morgen eller rydding i små steg. Faste gjøremål kommer tilbake av seg selv, og den som har ansvaret får en påminnelse.</p><ul style="list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#FBE3D6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#6B2E0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Steg for steg</span></li><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#FBE3D6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#6B2E0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gjøremål som kommer igjen</span></li><li style="display: flex; gap: 10px; align-items: center; font-weight: 500"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="11" fill="#FBE3D6"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#6B2E0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Påminnelser til riktig person</span></li></ul></div><div style="flex: 1 1 440px; position: relative; height: 560px; border-radius: 32px; background: #FBE3D6; overflow: hidden"><div style="position: absolute; left: 50%; top: 56px; width: 280px; margin-left: -140px; transform: rotate(4deg); box-sizing: border-box; padding: 10px; border-radius: 46px; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 40px 80px rgba(28, 51, 96, 0.28)"><div style="position: relative; border-radius: 36px; overflow: hidden; background: #F2F3F5"><img src="/img/full-rutine.webp" alt="En leggerutine i Aulna med fire steg" loading="lazy" style="display: block; width: 100%; height: auto"><div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 80px; height: 24px; border-radius: 999px; background: #05070C"></div></div></div><div style="position: absolute; right: 24px; bottom: 40px; max-width: 260px; background: #FFFFFF; border-radius: 18px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(28, 51, 96, 0.18); display: flex; gap: 12px; align-items: center"><div style="min-width: 200px"><p style="font-weight: 600; font-size: 15px">Leggerutine for Ella</p><p style="font-size: 13px; color: #5B6475; margin-top: 2px">2 av 4 steg gjort</p><div style="margin-top: 10px; height: 6px; border-radius: 999px; background: #F3E2D8"><div style="width: 50%; height: 6px; border-radius: 999px; background: #E07A4A"></div></div></div></div></div></div><div style="display: flex; flex-direction: column; gap: 24px"><h3 style="font-size: 28px; letter-spacing: -0.5px">Og litt til</h3><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px"><div style="background: #F2F3F5; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column"><div style="padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 21px">Oppskrifter fra lenke eller bilde</h3><p style="line-height: 1.5; color: #5B6475">Lim inn en lenke, så blir den en oppskrift dere har for alltid. Med Premium kan du også ta bilde av kokeboka.</p></div><div style="margin-top: auto; height: 300px; overflow: hidden; display: flex; justify-content: center; padding: 0 24px"><div style="position: relative; width: 248px; flex: none; box-sizing: border-box; padding: 8px 8px 0; border-radius: 38px 38px 0 0; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 -12px 40px rgba(28, 51, 96, 0.12)"><div style="position: relative; border-radius: 30px 30px 0 0; overflow: hidden; background: #F2F3F5"><img src="/img/feat-oppskrifter.webp" alt="Oppskriftene i Aulna" loading="lazy" style="display: block; width: 100%; height: auto"><div style="position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 72px; height: 21px; border-radius: 999px; background: #05070C"></div></div></div></div></div><div style="background: #F2F3F5; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column"><div style="padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 21px">Matdagbok</h3><p style="line-height: 1.5; color: #5B6475">Før det du spiser hvis du vil. Dagboken er din egen, og ingen andre i huset ser den.</p></div><div style="margin-top: auto; height: 300px; overflow: hidden; display: flex; justify-content: center; padding: 0 24px"><div style="position: relative; width: 248px; flex: none; box-sizing: border-box; padding: 8px 8px 0; border-radius: 38px 38px 0 0; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 -12px 40px rgba(28, 51, 96, 0.12)"><div style="position: relative; border-radius: 30px 30px 0 0; overflow: hidden; background: #F2F3F5"><img src="/img/feat-dagbok.webp" alt="Matdagboken i Aulna med måltidene for dagen" loading="lazy" style="display: block; width: 100%; height: auto"><div style="position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 72px; height: 21px; border-radius: 999px; background: #05070C"></div></div></div></div></div><div style="background: #F2F3F5; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column"><div style="padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-size: 21px">Innsats som synes</h3><p style="line-height: 1.5; color: #5B6475">Se hvem som har gjort hva denne uken, og sett et felles mål med en belønning, som pizzakveld.</p></div><div style="margin-top: auto; height: 300px; overflow: hidden; display: flex; justify-content: center; padding: 0 24px"><div style="position: relative; width: 248px; flex: none; box-sizing: border-box; padding: 8px 8px 0; border-radius: 38px 38px 0 0; background: #1A2130; box-shadow: inset 0 0 0 1.5px #3A4357, 0 -12px 40px rgba(28, 51, 96, 0.12)"><div style="position: relative; border-radius: 30px 30px 0 0; overflow: hidden; background: #F2F3F5"><img src="/img/feat-innsats.webp" alt="Innsats i Aulna med poeng for uken og et felles mål" loading="lazy" style="display: block; width: 100%; height: auto"><div style="position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 72px; height: 21px; border-radius: 999px; background: #05070C"></div></div></div></div></div></div></div></div></section>
-
-<section id="premium" style="background: #1C3360; color: #FFFFFF; padding: 96px 24px">
-<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
-<p style="font-weight: 600; color: #F5B544; letter-spacing: 0.5px">AULNA PREMIUM</p>
-<h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -1px">Uken planlegger seg selv</h2>
-<p style="font-size: 18px; line-height: 1.5; color: #C9CFDB">AI foreslår middager for uken ut fra det dere liker, og handlelisten fyller seg selv. Alt annet i Aulna er gratis.</p>
-<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 8px">
-<p style="line-height: 1.5"><strong>Ukeplan med AI.</strong> <span style="color: #C9CFDB">Middagsforslag ut fra oppskriftene, vanene og ønskene deres.</span></p>
-<p style="line-height: 1.5"><strong>Bytt en dag med ett trykk.</strong> <span style="color: #C9CFDB">Ikke lyst på det som står der? Få et nytt forslag med en gang.</span></p>
-<p style="line-height: 1.5"><strong>Nye retter blir oppskrifter.</strong> <span style="color: #C9CFDB">Ingrediensene går rett på handlelisten.</span></p>
-<p style="line-height: 1.5"><strong>Plass til 500 oppskrifter.</strong> <span style="color: #C9CFDB">Gratis har plass til 50, med bilde på hver.</span></p>
-<p style="line-height: 1.5"><strong>For hele husstanden.</strong> <span style="color: #C9CFDB">Ett abonnement, og alle i huset får det.</span></p>
-</div>
-</div>
-<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
-<div style="border-radius: 24px; padding: 28px; background: rgba(255, 255, 255, 0.08); border: 2px solid #F5B544; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><p style="font-weight: 600">Årlig</p><span style="padding: 6px 10px; border-radius: 999px; background: #F5B544; color: #0B1324; font-size: 13px; font-weight: 600">Spar 249 kr</span></div>
-<p style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">699 kr <span style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 400; color: #C9CFDB">i året</span></p>
-</div>
-<div style="border-radius: 24px; padding: 28px; background: rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 6px">
-<p style="font-weight: 600">Månedlig</p>
-<p style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">79 kr <span style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 400; color: #C9CFDB">i måneden</span></p>
-</div>
-<p style="font-size: 14px; color: #C9CFDB">Kjøpes i appen gjennom Google Play eller App Store. Si opp når du vil.</p>
-</div>
+<section class="start">
+<div class="wrap">
+<div class="head"><p class="eyebrow">Kom i gang</p><h2>I gang på et minutt</h2></div>
+<div class="three"><div><b>1</b><h3>Logg inn og gi hjemmet et navn</h3><p>Logg inn med e-posten din. Du får en kode, ikke et passord.</p></div><div><b>2</b><h3>Ta med de andre</h3><p>Inviter partneren din med e-post. Barna trenger ingen konto.</p></div><div><b>3</b><h3>Legg inn det første</h3><p>Skriv eller si hva som helst, som «Hente Ella kl. 16».</p></div></div>
+<p class="center"><a href="/slik-virker-det/">Les hvordan det virker →</a></p>
 </div>
 </section>
 
-<section style="padding: 96px 24px">
-<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -1px; max-width: 640px">Det dere legger inn, er trygt</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 19px">Lagret i EU</h3><p style="line-height: 1.5; color: #5B6475">Dataene ligger på servere i Stockholm.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 19px">Bare for husstanden</h3><p style="line-height: 1.5; color: #5B6475">Ingen utenfor huset ser det dere deler. Ingen reklame.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 19px">Aldri borte</h3><p style="line-height: 1.5; color: #5B6475">Endringer tas vare på uten nett, og det tas sikkerhetskopi hver dag.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 19px">Ditt valg</h3><p style="line-height: 1.5; color: #5B6475">Du kan slette kontoen inne i appen når du vil. <a href="/slett-konto/">Slik gjør du det</a>.</p></div>
+<section class="premium" id="premium">
+<div class="wrap">
+<div class="head"><p class="eyebrow">Aulna Premium</p><h2>Uka planlegger seg selv</h2><p>AI foreslår middager for uka ut fra det dere liker, og handlelisten fyller seg selv. Ett abonnement gjelder alle i huset.</p></div>
+<div class="plans">
+<div class="plan best"><span class="tag">14 dager gratis</span><h3>Årlig</h3><p class="price">699 kr<small>/år</small></p><p>58 kr i måneden · spar 249 kr</p></div>
+<div class="plan"><h3>Månedlig</h3><p class="price">79 kr<small>/mnd</small></p><p>Betal måned for måned</p></div>
 </div>
+<div class="compare">
+<table>
+<caption style="position:absolute;left:-9999px">Hva som er med i Gratis og Premium</caption>
+<thead><tr><th scope="col">Dette får du</th><th scope="col">Gratis</th><th scope="col">Premium</th></tr></thead>
+<tbody><tr><td>Felles kalender og varsler</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Familievisning</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Handleliste sortert etter butikken</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Timeplan, rutiner og ønskelister</td><td class="v"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Ukeplan med AI</td><td class="v"><span class="no" aria-label="Ikke med">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Bytt en middag med ett trykk</td><td class="v"><span class="no" aria-label="Ikke med">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Din egen forside</td><td class="v"><span class="no" aria-label="Ikke med">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Les næringsinnhold med kamera</td><td class="v"><span class="no" aria-label="Ikke med">–</span></td><td class="v pro"><span class="ok gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></td></tr><tr><td>Oppskrifter</td><td class="v">50</td><td class="v pro">500</td></tr></tbody>
+</table>
 </div>
-</section>
-
-<section id="stotte" style="padding: 0 24px 96px">
-<div style="max-width: 1160px; margin: 0 auto; background: #FCEFD4; border-radius: 32px; padding: 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 560px">
-<h2 style="font-size: 32px; letter-spacing: -0.5px">Trenger du hjelp?</h2>
-<p style="font-size: 18px; line-height: 1.5; color: #4A3500">Skriv til oss, så svarer vi så fort vi kan. Gjerne med et skjermbilde hvis noe ikke virker.</p>
-</div>
-<a href="mailto:support@aulna.com" style="padding: 16px 24px; border-radius: 999px; background: #1C3360; color: #FFFFFF; text-decoration: none; font-weight: 600">support@aulna.com</a>
+<p class="fine">Kjøpes i appen gjennom Google Play eller App Store når Aulna ligger der. Si opp når du vil.</p>
 </div>
 </section>
 
-<footer style="border-top: 1px solid #E1E4EA; padding: 32px 24px">
-<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px; color: #5B6475">
-<p>© 2026 Aulna · Aurna AS</p>
-<nav style="display: flex; flex-wrap: wrap; gap: 8px">
-<a href="/slik-virker-det/" style="padding: 12px; color: #5B6475">Slik virker det</a>
-<a href="/personvern/" style="padding: 12px; color: #5B6475">Personvern</a>
-<a href="/slett-konto/" style="padding: 12px; color: #5B6475">Slett konto</a>
-<a href="mailto:hello@aulna.com" style="padding: 12px; color: #5B6475">Kontakt</a>
+<section>
+<div class="wrap">
+<div class="head"><p class="eyebrow">Personvern</p><h2>Det dere legger inn, er trygt</h2></div>
+<div class="safe"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5S9.6 5.8 12 3.5z"/></svg><h3>Lagret i EU</h3><p>Dataene ligger på servere i Stockholm.</p></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>Bare for husstanden</h3><p>Ingen utenfor huset ser det dere deler. Ingen reklame.</p></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.7 1.1A3.5 3.5 0 0 0 7 18.5z"/><path d="M9.5 14.5l2 2 3.5-3.5"/></svg><h3>Aldri borte</h3><p>Endringer tas vare på uten nett, og det tas sikkerhetskopi hver dag.</p></div><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5l1-12.5M9.5 7V4.5h5V7"/></svg><h3>Ditt valg</h3><p>Slett kontoen inne i appen når du vil.</p></div></div>
+</div>
+</section>
+
+<div class="help" id="help">
+<div class="wrap">
+<div class="helpbox"><div><h2>Trenger du hjelp?</h2><p>Skriv til oss, så svarer vi så fort vi kan. Gjerne med et skjermbilde hvis noe ikke virker.</p></div><a class="btn btn-gold" href="mailto:support@aulna.com">support@aulna.com</a></div>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<a class="logo" href="#top" style="color:#0A1130;font-size:20px"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B1B5E"/><circle cx="19" cy="9" r="4" fill="#F5B544"/></svg><span>aulna</span></a>
+<nav aria-label="Bunntekst">
+<a href="/slik-virker-det/">Slik virker det</a>
+<a href="/personvern/">Personvern</a>
+<a href="/slett-konto/">Slett konto</a>
+<a href="mailto:hello@aulna.com">Kontakt</a>
+<a href="https://aulna.com/" lang="en">English</a>
 </nav>
+<span>© 2026 Aulna · Aurna AS</span>
 </div>
 </footer>
-
-</div>
 </body>
 </html>
