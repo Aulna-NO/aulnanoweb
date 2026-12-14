@@ -49,7 +49,7 @@ li{margin:6px 0}
 <section style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="font-size: 24px">Hva vi lagrer</h2>
 <ul style="padding-left: 22px">
-<li><strong>E-postadressen din</strong>, så du kan logge inn med en kode.</li>
+<li><strong>E-postadressen din</strong>, så du kan logge inn med en kode eller med Google eller Apple.</li>
 <li><strong>Navnet du skriver inn</strong> og hvem som er med i husstanden.</li>
 <li><strong>Det husstanden legger inn:</strong> avtaler, lister, rutiner, oppskrifter med bilder og ukeplan. Alle i husstanden ser dette.</li>
 <li><strong>Matprofilen</strong>, hvis dere fyller den ut: allergier og mat husstanden ikke spiser. Alle i husstanden ser den, og ukeplanen følger den.</li>
@@ -94,6 +94,12 @@ li{margin:6px 0}
 <section style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="font-size: 24px">Kjøp av Premium</h2>
 <p>Premium betales gjennom Google Play eller App Store. Vi får aldri kortnummeret ditt. Vi bruker RevenueCat til å holde styr på kjøpene. RevenueCat får et tilfeldig kontonummer fra oss og kvitteringen fra butikken, men ikke navnet eller e-posten din. Vi får bare vite at husstanden har Premium og hvor lenge.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="font-size: 24px">Når du logger inn</h2>
+<p>Før vi sender innloggingskoden, sjekker Cloudflare Turnstile at det er et menneske og ikke en robot som ber om den. Sjekken skjer i en liten nettside i appen, og som regel merker du ingenting. Cloudflare ser IP-adressen din og tekniske opplysninger om telefonen og nettleseren, men ikke e-postadressen din eller noe du har lagt inn. Vi får bare vite om sjekken gikk bra. Cloudflare bruker opplysningene til å stoppe roboter og til å gjøre sjekken bedre, og ikke til å kjenne deg igjen eller rette noe mot deg.</p>
+<p>Du kan også logge inn med Google eller Apple. Da får vi e-postadressen din derfra, og vi trenger ikke sende noen kode. Google sender også navnet ditt og en lenke til profilbildet. De lagres sammen med innloggingen, men appen bruker dem ikke. Apple sender bare e-postadressen. Velger du å skjule den, får vi en adresse fra Apple som sender e-posten videre til deg. Google og Apple ser at du logger inn i Aulna.</p>
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 10px">
