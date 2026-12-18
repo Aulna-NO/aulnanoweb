@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aulna: Hverdagen til hele husstanden</title>
-<meta name="description" content="Kalender, handleliste og middag for familien. Alle ser det samme, med en gang.">
+<title>Aulna: familiekalender, handleliste og ukemeny i én app</title>
+<meta name="description" content="Gratis familieapp med felles kalender, handleliste, ukemeny og kokebok. Alle i husstanden ser det samme med en gang. Uten reklame, på Android.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aulna.no/">
-<meta property="og:title" content="Aulna: Hverdagen til hele husstanden">
-<meta property="og:description" content="Kalender, handleliste og middag for familien. Alle ser det samme, med en gang.">
+<meta property="og:title" content="Aulna: familiekalender, handleliste og ukemeny i én app">
+<meta property="og:description" content="Gratis familieapp med felles kalender, handleliste, ukemeny og kokebok. Alle i husstanden ser det samme med en gang. Uten reklame, på Android.">
 <meta property="og:image" content="https://aulna.no/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F6FB">
@@ -19,10 +19,9 @@
 <link rel="icon" href="/img/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" as="image" href="/film/poster-lys-v2.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-<style>
+<link rel="preload" href="/font/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aulna.no/#nettsted","name":"Aulna","url":"https://aulna.no/","inLanguage":"nb","publisher":{"@id":"https://aulna.com/#aulna"}},{"@type":"Organization","@id":"https://aulna.com/#aulna","name":"Aulna","legalName":"Aurna AS","url":"https://aulna.no/","logo":"https://aulna.no/img/icon-192.png","email":"support@aulna.com","sameAs":["https://play.google.com/store/apps/details?id=com.aulna.app"]},{"@type":"SoftwareApplication","@id":"https://aulna.no/#app","name":"Aulna","description":"Gratis familieapp med felles kalender, handleliste, ukemeny og kokebok. Alle i husstanden ser det samme med en gang. Uten reklame, på Android.","url":"https://aulna.no/","installUrl":"https://play.google.com/store/apps/details?id=com.aulna.app","applicationCategory":"LifestyleApplication","operatingSystem":"Android","inLanguage":"nb","image":"https://aulna.no/img/og.jpg","featureList":["I dag: Neste avtale, bursdager, handlelisten og middagen. Det dere trenger i dag, på én skjerm.","Kalender: Hver person får sin egen kolonne. Kalenderen synkes begge veier med telefonen.","Hent inn: Ta bilde av skrivet fra skolen. Aulna finner datoene og legger dem inn.","Middag: Søk gratis i kokeboka med over 450 middager, eller bruk egne oppskrifter. Varene går rett på handlelisten.","Handleliste: Oppdatert for alle med en gang. Varene kan også samles etter avdelingene i butikken.","To Do: Fordel oppgavene i huset. Det som går igjen, kommer tilbake av seg selv."],"publisher":{"@id":"https://aulna.com/#aulna"},"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}]}</script>
+<style>@font-face{font-family:Outfit;font-style:normal;font-weight:300 600;font-display:swap;src:url(/font/outfit.woff2) format('woff2')}
 :root{--night:#0B1B5E;--ink:#14193A;--ink2:#454B69;--ink3:#5C6283;--ground:#F4F6FB;--line:#DDE2EE;--gold:#F5B544;--blue:#3B5BDB;--pastel:#E4E8FF}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -88,6 +87,7 @@ h1,h2,.lead{text-wrap:balance}
 .card:nth-child(3n) .eyebrow{color:#5B41C2}
 .card h3{margin-top:8px;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.3px}
 .card .txt{margin-top:8px;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.card .mer{display:inline-block;margin-top:6px;padding:8px 0;font-size:15.5px;font-weight:500;color:var(--blue);text-underline-offset:3px}
 .ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
 .ctrl button{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);align-items:center;justify-content:center;cursor:pointer;transition:opacity .2s}
 .ctrl button:hover{border-color:var(--ink)}
@@ -98,6 +98,7 @@ h1,h2,.lead{text-wrap:balance}
 .also{max-width:760px;margin:30px auto 0;padding:0 24px;text-align:center}
 .also p{font-size:14px;color:var(--ink3)}
 .also div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.also a{color:var(--blue);text-underline-offset:3px}
 .also span{padding:7px 14px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
 
 /* Premium: lyst pastellkort med pris og hele sammenligningen */
@@ -191,7 +192,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <a class="hide" href="#film">Filmen</a>
 <a class="hide" href="#premium">Premium</a>
 <a class="hide" href="https://aulna.com/" lang="en">English</a>
-<a class="cta" href="https://play.google.com/store/apps/details?id=com.aulna.app">Last ned</a>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.no%26utm_medium%3Dweb%26utm_campaign%3Dforside">Last ned</a>
 </div>
 </div>
 </nav>
@@ -200,7 +201,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Nå på Google Play</p>
 <h1>Hverdagen til<br>hele <em>husstanden</em>.</h1>
 <p class="lead">Kalender, handleliste og middag for familien. Alle ser det samme, med en gang.</p>
-<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app"><img src="/img/google-play.png" alt="Last ned på Google Play" height="54"></a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.no%26utm_medium%3Dweb%26utm_campaign%3Dforside"><img src="/img/google-play.png" alt="Last ned på Google Play" height="54"></a>
 <div class="facts"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ingen reklame</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lagret i EU</span></div>
 </div>
 <div class="stage" id="film">
@@ -216,9 +217,9 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <main>
 <section class="features" id="features">
 <div class="head"><p class="eyebrow">Dette gjør Aulna</p><h2>Alt dere ellers må huske på</h2></div>
-<div class="rail"><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-idag.webp" alt="I dag-skjermen med neste avtaler, en bursdag og middagen" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">I dag</p><h3>Hele dagen på ett sted</h3><p class="txt">Neste avtale, bursdager, handlelisten og middagen. Det dere trenger i dag, på én skjerm.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-familie.webp" alt="Kalenderen med dagen til Sara, Jonas og Ella side om side" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Kalender</p><h3>Alle sin dag, side om side</h3><p class="txt">Hver person får sin egen kolonne. Kalenderen synkes begge veier med telefonen.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-hentinn.webp" alt="Aulna har lest et ukebrev fra skolen og funnet avtalene" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Hent inn</p><h3>Fra skolebrev til kalender</h3><p class="txt">Ta bilde av skrivet fra skolen. Aulna finner datoene og legger dem inn.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-matplan.webp" alt="Ukeplanen med taco i dag og resten av uka under" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Middag</p><h3>Middagen er bestemt</h3><p class="txt">Lag ukeplanen med deres egne retter. Varene går rett på handlelisten.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-handleliste.webp" alt="Handlelisten delt med husstanden, sortert etter butikken" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Handleliste</p><h3>Handlelisten alle har med seg</h3><p class="txt">Sortert etter butikken og oppdatert for alle med en gang.</p></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-todo.webp" alt="Felles To Do med faste oppgaver fordelt på familien" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">To Do</p><h3>Hvem gjør hva</h3><p class="txt">Fordel oppgavene i huset. Det som går igjen, kommer tilbake av seg selv.</p></div></article></div>
+<div class="rail"><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-idag.webp" alt="I dag-skjermen med neste avtaler, en bursdag og middagen" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">I dag</p><h3>Hele dagen på ett sted</h3><p class="txt">Neste avtale, bursdager, handlelisten og middagen. Det dere trenger i dag, på én skjerm.</p><a class="mer" href="/slik-virker-det/">Slik kommer dere i gang</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-familie.webp" alt="Kalenderen med dagen til Sara, Jonas og Ella side om side" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Kalender</p><h3>Alle sin dag, side om side</h3><p class="txt">Hver person får sin egen kolonne. Kalenderen synkes begge veier med telefonen.</p><a class="mer" href="/familiekalender/">Se familiekalenderen</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-hentinn.webp" alt="Aulna har lest et ukebrev fra skolen og funnet avtalene" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Hent inn</p><h3>Fra skolebrev til kalender</h3><p class="txt">Ta bilde av skrivet fra skolen. Aulna finner datoene og legger dem inn.</p><a class="mer" href="/familiekalender/">Kalenderne dere kan koble til</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-matplan.webp" alt="Ukeplanen med taco i dag og resten av uka under" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Middag</p><h3>Middagen er bestemt</h3><p class="txt">Søk gratis i kokeboka med over 450 middager, eller bruk egne oppskrifter. Varene går rett på handlelisten.</p><a class="mer" href="/ukemeny/">Se en ferdig ukemeny</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-handleliste.webp" alt="Handlelisten delt med husstanden, sortert etter butikken" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">Handleliste</p><h3>Handlelisten alle har med seg</h3><p class="txt">Oppdatert for alle med en gang. Varene kan også samles etter avdelingene i butikken.</p><a class="mer" href="/delt-handleliste/">Se den delte handlelisten</a></div></article><article class="card"><div class="panel"><div class="phone"><div class="scr"><img src="/img/skjerm-todo.webp" alt="Felles To Do med faste oppgaver fordelt på familien" width="600" height="872" loading="lazy"></div></div></div><div class="body"><p class="eyebrow">To Do</p><h3>Hvem gjør hva</h3><p class="txt">Fordel oppgavene i huset. Det som går igjen, kommer tilbake av seg selv.</p><a class="mer" href="/slik-virker-det/">Se alt dere får</a></div></article></div>
 <div class="ctrl"><button class="prev" type="button" aria-label="Forrige"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14193A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div><button class="next" type="button" aria-label="Neste"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14193A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div>
-<div class="also"><p>Også i Aulna</p><div><span>Rutiner</span><span>Timeplan med A- og B-uke</span><span>Ønskelister</span><span>Pakkelister</span><span>Felles mål</span><span>Bursdager</span><span>Widget på startskjermen</span><span>Si det eller skriv det</span></div></div>
+<div class="also"><p>Også i Aulna</p><div><span><a href="/onskeliste/">Ønskelister</a></span><span>Rutiner</span><span>Timeplan med A- og B-uke</span><span>Pakkelister</span><span>Felles mål</span><span>Bursdager</span><span>Widget på startskjermen</span><span>Si det eller skriv det</span></div></div>
 </section>
 
 <section class="premium" id="premium">
@@ -250,7 +251,7 @@ footer .copy{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 <img class="icon" src="/img/icon-192.png" alt="" width="60" height="60" loading="lazy">
 <h2>Klar for en roligere hverdag?</h2>
 <p class="sub">Gratis å laste ned på Android.</p>
-<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app"><img src="/img/google-play.png" alt="Last ned på Google Play" height="54" loading="lazy"></a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.aulna.app&amp;referrer=utm_source%3Daulna.no%26utm_medium%3Dweb%26utm_campaign%3Dforside"><img src="/img/google-play.png" alt="Last ned på Google Play" height="54" loading="lazy"></a>
 <nav aria-label="Bunntekst"><a href="/slik-virker-det/">Slik virker det</a><a href="/familiekalender/">Familiekalender</a><a href="/familieskjerm-eller-app/">Skjerm eller app</a><a href="/delt-handleliste/">Delt handleliste</a><a href="/ukemeny/">Ukemeny</a><a href="/onskeliste/">Ønskeliste</a><a href="/personvern/">Personvern</a><a href="/slett-konto/">Slett konto</a><a href="mailto:support@aulna.com">Hjelp</a><a href="https://aulna.com/">English</a></nav>
 <p class="copy">© 2026 Aulna · Aurna AS</p>
 </div>
