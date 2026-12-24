@@ -856,6 +856,14 @@ main,.alle6{--kant:40px}.alle6{--side:var(--kant);--kb:#241A1C}
 /* Linjen som sier hva Aulna er, står rett under overskriften, så den er det første man leser */
 .h3 .led{margin-top:12px;max-width:none;font-size:clamp(18px,calc(var(--vw)*1.4),20px);line-height:1.4;text-wrap:balance}
 @media (min-width:900px){.stor3{margin-top:.1em}}
+/* Fanen «Fold & nettbrett»: i menyen på PC og øverst i panelet */
+.topp nav .ny8{white-space:nowrap;gap:9px}.ny8 .flik8{transform:scaleX(.42) skewY(-16deg);transform-origin:13px 11px;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}.ny8[aria-current] .flik8,.ny8:focus-visible .flik8{transform:none}@media (hover:hover){.ny8:hover .flik8{transform:none}}@media (prefers-reduced-motion:reduce){.ny8 .flik8{transition:none}}
+.ni .ny8k{grid-column:1/-1}
+.ni .ny8k a{background:#CDE6EE;color:#12323E;margin-bottom:6px}.ni .ny8k a:hover{background:#BFDDE7}.ni .ny8k b{color:#12323E}.ni .ny8k span{color:#2F5361}
+.ny8k .liten8{flex:none;width:92px;height:66px;border-radius:14px;border:4px solid #2A2326;overflow:hidden;background:#F2F4FA;display:block}.ny8k .liten8 img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:0;box-shadow:none}
+@media (max-width:899px){.topp nav .ny8{display:none}}
+@media (min-width:900px) and (max-width:1023px){.topp nav{gap:22px}}
+@media (max-width:899px){.ni .ny8k a{margin-inline:0;padding-inline:12px;border-radius:20px}}
 
 /* Undersidene. Ligger etter stilen til forsiden og bruker telefonen, menyen, feltene, prisene og bunnen derfra. */
 .u{--kant:40px;font-family:Outfit,system-ui,sans-serif}
